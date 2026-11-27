@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Daimler RCP Training Product
+Bundle-SymbolicName: com.daimler.training.product;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: DAIMLER
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Automatic-Module-Name: com.daimler.training.product
+Bundle-ActivationPolicy: lazy

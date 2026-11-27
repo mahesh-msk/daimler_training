@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Ui
+Bundle-SymbolicName: com.daimler.addressbook.ui;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Activator: com.daimler.addressbook.ui.Activator
+Bundle-Vendor: DAIMLER
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.eclipse.core.expressions,
+ org.eclipse.ui.views
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Automatic-Module-Name: com.daimler.addressbook.ui
+Bundle-ActivationPolicy: lazy

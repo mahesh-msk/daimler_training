@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.ui.perspectives">
+      <perspective
+            class="com.daimler.addressbook.ui.perspective.DaimlerTrainingPerspective"
+            id="com.daimler.addressbook.ui.perspective.DaimlerTrainingPerspective"
+            name="DaimlerTrainingPerspective">
+      </perspective>
+   </extension>
+   <extension
+         point="org.eclipse.ui.views">
+      <category
+            id="TrainingCategory"
+            name="TrainingCategory">
+      </category>
+      <view
+            category="TrainingCategory"
+            class="com.daimler.addressbook.ui.view.TrainingView"
+            id="com.daimler.addressbook.ui.view.TrainingView"
+            name="TrainingView"
+            restorable="true">
+      </view>
+      <view
+            category="TrainingCategory"
+            class="com.daimler.addressbook.ui.view.AddressBookTreeView"
+            id="com.daimler.addressbook.ui.view.AddressBookTreeView"
+            name="AddressBook Tree"
+            restorable="true">
+      </view>
+      <view
+            category="TrainingCategory"
+            class="com.daimler.addressbook.ui.view.ContactTableView"
+            id="com.daimler.addressbook.ui.view.ContactTableView"
+            name="Contacts"
+            restorable="true">
+      </view>
+      <view
+            category="TrainingCategory"
+            class="com.daimler.addressbook.ui.view.LocationView"
+            id="com.daimler.addressbook.ui.view.LocationView"
+            name="Location"
+            restorable="true">
+      </view>
+   </extension>
+   <extension
+         point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension
+            targetID="*">
+         <viewShortcut
+               id="com.daimler.addressbook.ui.view.TrainingView">
+         </viewShortcut>
+         <viewShortcut
+               id="com.daimler.addressbook.ui.view.AddressBookTreeView">
+         </viewShortcut>
+         <viewShortcut
+               id="com.daimler.addressbook.ui.view.ContactTableView">
+         </viewShortcut>
+         <viewShortcut
+               id="com.daimler.addressbook.ui.view.LocationView">
+         </viewShortcut>
+         <perspectiveShortcut
+               id="com.daimler.addressbook.ui.perspective.DaimlerTrainingPerspective">
+         </perspectiveShortcut>
+      </perspectiveExtension>
+   </extension>
+   <extension
+         point="org.eclipse.ui.menus">
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:org.eclipse.ui.main.menu?before=file">
+         <menu
+               id="daimler"
+               label="Daimler">
+            <command
+                  commandId="com.daimler.addressbook.ui.handlers.ClickMeCommand"
+                  label="ClickMe"
+                  style="push">
+            </command>
+            <command
+                  commandId="com.daimler.addressbook.ui.commands.NewContactWizard"
+                  label="New Contact (Wizard)..."
+                  style="push">
+            </command>
+            <!-- Standard Eclipse command, opened directly on our preference page -->
+            <command
+                  commandId="org.eclipse.ui.window.preferences"
+                  label="AddressBook Preferences..."
+                  style="push">
+               <parameter
+                     name="preferencePageId"
+                     value="com.daimler.addressbook.ui.preferences.AddressBookPreferencePage">
+               </parameter>
+            </command>
+            <separator
+                  name="jobs"
+                  visible="true">
+            </separator>
+            <!-- JOBS / PROGRESS MONITOR EXAMPLE -->
+            <command
+                  commandId="com.daimler.addressbook.ui.commands.ImportContacts"
+                  label="Import Sample Contacts (Job)"
+                  style="push">
+            </command>
+            <command
+                  commandId="com.daimler.addressbook.ui.commands.CheckEmails"
+                  label="Check Email Addresses (Progress Dialog)"
+                  style="push">
+            </command>
+            <!-- Standard Eclipse command "Show View" with parameter -> opens the Progress view -->
+            <command
+                  commandId="org.eclipse.ui.views.showView"
+                  label="Show Progress View"
+                  style="push">
+               <parameter
+                     name="org.eclipse.ui.views.showView.viewId"
+                     value="org.eclipse.ui.views.ProgressView">
+               </parameter>
+            </command>
+         </menu>
+      </menuContribution>
+      <!-- PROPERTY PAGE EXAMPLE: standard "Properties" command (Alt+Enter) in both popups,
+           only for a single contact or group -->
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.ContactTableView?after=additions">
+         <command
+               commandId="org.eclipse.ui.file.properties"
+               label="Properties"
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="1">
+                     </count>
+                     <iterate
+                           ifEmpty="false">
+                        <or>
+                           <instanceof
+                                 value="com.daimler.addressbook.ui.model.Contact">
+                           </instanceof>
+                           <instanceof
+                                 value="com.daimler.addressbook.ui.model.Group">
+                           </instanceof>
+                        </or>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.AddressBookTreeView?after=additions">
+         <command
+               commandId="org.eclipse.ui.file.properties"
+               label="Properties"
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="1">
+                     </count>
+                     <iterate
+                           ifEmpty="false">
+                        <or>
+                           <instanceof
+                                 value="com.daimler.addressbook.ui.model.Contact">
+                           </instanceof>
+                           <instanceof
+                                 value="com.daimler.addressbook.ui.model.Group">
+                           </instanceof>
+                        </or>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+      <!-- WIZARD + EDITOR EXAMPLE: entries for both popup menus -->
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.ContactTableView?after=additions">
+         <command
+               commandId="com.daimler.addressbook.ui.commands.NewContactWizard"
+               label="New Contact (Wizard)..."
+               style="push">
+         </command>
+         <command
+               commandId="com.daimler.addressbook.ui.commands.OpenContactEditor"
+               label="Open in Editor"
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="1">
+                     </count>
+                     <iterate
+                           ifEmpty="false">
+                        <instanceof
+                              value="com.daimler.addressbook.ui.model.Contact">
+                        </instanceof>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.AddressBookTreeView?after=additions">
+         <command
+               commandId="com.daimler.addressbook.ui.commands.NewContactWizard"
+               label="New Contact (Wizard)..."
+               style="push">
+         </command>
+         <command
+               commandId="com.daimler.addressbook.ui.commands.OpenContactEditor"
+               label="Open in Editor"
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="1">
+                     </count>
+                     <iterate
+                           ifEmpty="false">
+                        <instanceof
+                              value="com.daimler.addressbook.ui.model.Contact">
+                        </instanceof>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.TrainingView?after=additions">
+         <command
+               commandId="com.daimler.addressbook.ui.commands.ShowSelection"
+               label="Show Selection"
+               style="push">
+         </command>
+         <command
+               commandId="com.daimler.addressbook.ui.handlers.ClickMeCommand"
+               label="ClickMe"
+               style="push">
+         </command>
+      </menuContribution>
+      <!-- Popup contribution for the AddressBook tree view -->
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.AddressBookTreeView?after=additions">
+         <command
+               commandId="com.daimler.addressbook.ui.commands.ShowSelection"
+               label="Show Selection"
+               style="push">
+         </command>
+         <!-- Visible only when the selection consists of contacts (not root/group nodes) -->
+         <command
+               commandId="com.daimler.addressbook.ui.commands.SendEmail"
+               label="Send Email..."
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="+">
+                     </count>
+                     <iterate
+                           ifEmpty="false"
+                           operator="and">
+                        <instanceof
+                              value="com.daimler.addressbook.ui.model.Contact">
+                        </instanceof>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+      <!-- Popup contribution for the Contacts table view -->
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:com.daimler.addressbook.ui.view.ContactTableView?after=additions">
+         <command
+               commandId="com.daimler.addressbook.ui.commands.ShowSelection"
+               label="Show Selection"
+               style="push">
+         </command>
+         <!-- PROPERTY TESTER EXAMPLE 1:
+              visibleWhen  -> shown when one or more contacts are selected
+              enabledWhen  -> (on the handler below) enabled only if ALL have an email -->
+         <command
+               commandId="com.daimler.addressbook.ui.commands.SendEmail"
+               label="Send Email..."
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="+">
+                     </count>
+                     <iterate
+                           ifEmpty="false"
+                           operator="and">
+                        <instanceof
+                              value="com.daimler.addressbook.ui.model.Contact">
+                        </instanceof>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+         <!-- PROPERTY TESTER EXAMPLE 2 (test with a value):
+              visible only when exactly one contact of group "Daimler" is selected -->
+         <command
+               commandId="com.daimler.addressbook.ui.commands.ContactDetails"
+               label="Daimler Contact Details"
+               style="push">
+            <visibleWhen
+                  checkEnabled="false">
+               <with
+                     variable="activeMenuSelection">
+                  <and>
+                     <count
+                           value="1">
+                     </count>
+                     <iterate
+                           ifEmpty="false"
+                           operator="and">
+                        <instanceof
+                              value="com.daimler.addressbook.ui.model.Contact">
+                        </instanceof>
+                        <test
+                              forcePluginActivation="true"
+                              property="com.daimler.addressbook.ui.contact.groupName"
+                              value="Daimler">
+                        </test>
+                     </iterate>
+                  </and>
+               </with>
+            </visibleWhen>
+         </command>
+      </menuContribution>
+   </extension>
+
+   <!-- ADAPTER FACTORY EXAMPLE:
+        "objects of adaptableType can be adapted to <adapter type>, ask this factory".
+        The Properties view calls Adapters.adapt(selection, IPropertySource.class),
+        the adapter manager looks up these entries and calls AddressBookAdapterFactory. -->
+   <extension
+         point="org.eclipse.core.runtime.adapters">
+      <factory
+            adaptableType="com.daimler.addressbook.ui.model.Contact"
+            class="com.daimler.addressbook.ui.adapters.AddressBookAdapterFactory">
+         <adapter
+               type="org.eclipse.ui.views.properties.IPropertySource">
+         </adapter>
+         <adapter
+               type="org.eclipse.ui.model.IWorkbenchAdapter">
+         </adapter>
+      </factory>
+      <factory
+            adaptableType="com.daimler.addressbook.ui.model.Group"
+            class="com.daimler.addressbook.ui.adapters.AddressBookAdapterFactory">
+         <adapter
+               type="org.eclipse.ui.views.properties.IPropertySource">
+         </adapter>
+         <adapter
+               type="org.eclipse.ui.model.IWorkbenchAdapter">
+         </adapter>
+      </factory>
+      <factory
+            adaptableType="com.daimler.addressbook.ui.model.AddressBook"
+            class="com.daimler.addressbook.ui.adapters.AddressBookAdapterFactory">
+         <adapter
+               type="org.eclipse.ui.views.properties.IPropertySource">
+         </adapter>
+         <adapter
+               type="org.eclipse.ui.model.IWorkbenchAdapter">
+         </adapter>
+      </factory>
+   </extension>
+
+   <!-- Register the property tester:
+        namespace + "." + property = name used in <test property="..."/> -->
+   <extension
+         point="org.eclipse.core.expressions.propertyTesters">
+      <propertyTester
+            class="com.daimler.addressbook.ui.testers.ContactPropertyTester"
+            id="com.daimler.addressbook.ui.testers.ContactPropertyTester"
+            namespace="com.daimler.addressbook.ui.contact"
+            properties="hasEmail,hasCity,groupName"
+            type="com.daimler.addressbook.ui.model.Contact">
+      </propertyTester>
+   </extension>
+
+   <!-- Handler with enabledWhen: the command is greyed out unless every
+        selected contact has an email (uses the hasEmail property) -->
+   <extension
+         point="org.eclipse.ui.handlers">
+      <handler
+            class="com.daimler.addressbook.ui.handlers.SendEmailHandler"
+            commandId="com.daimler.addressbook.ui.commands.SendEmail">
+         <enabledWhen>
+            <with
+                  variable="selection">
+               <and>
+                  <count
+                        value="+">
+                  </count>
+                  <iterate
+                        ifEmpty="false"
+                        operator="and">
+                     <instanceof
+                           value="com.daimler.addressbook.ui.model.Contact">
+                     </instanceof>
+                     <test
+                           forcePluginActivation="true"
+                           property="com.daimler.addressbook.ui.contact.hasEmail">
+                     </test>
+                  </iterate>
+               </and>
+            </with>
+         </enabledWhen>
+      </handler>
+   </extension>
+   <extension
+         point="org.eclipse.ui.commands">
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.ClickMeCommand"
+            id="com.daimler.addressbook.ui.handlers.ClickMeCommand"
+            name="ClickMe">
+      </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.ShowSelectionHandler"
+            id="com.daimler.addressbook.ui.commands.ShowSelection"
+            name="Show Selection">
+      </command>
+      <!-- No defaultHandler: the handler is declared in org.eclipse.ui.handlers (with enabledWhen) -->
+      <command
+            id="com.daimler.addressbook.ui.commands.SendEmail"
+            name="Send Email">
+      </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.ContactDetailsHandler"
+            id="com.daimler.addressbook.ui.commands.ContactDetails"
+            name="Daimler Contact Details">
+      </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.ImportContactsHandler"
+            id="com.daimler.addressbook.ui.commands.ImportContacts"
+            name="Import Sample Contacts">
+      </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.CheckEmailsHandler"
+            id="com.daimler.addressbook.ui.commands.CheckEmails"
+            name="Check Email Addresses">
+      </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.NewContactWizardHandler"
+            id="com.daimler.addressbook.ui.commands.NewContactWizard"
+            name="New Contact (Wizard)">
+      </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.OpenContactEditorHandler"
+            id="com.daimler.addressbook.ui.commands.OpenContactEditor"
+            name="Open Contact Editor">
+      </command>
+   </extension>
+
+   <!-- EDITOR EXAMPLE: registers the Contact Editor. It is opened in code with
+        page.openEditor(new ContactEditorInput(contact), ContactEditor.ID) -->
+   <extension
+         point="org.eclipse.ui.editors">
+      <editor
+            class="com.daimler.addressbook.ui.editors.ContactEditor"
+            default="false"
+            id="com.daimler.addressbook.ui.editors.ContactEditor"
+            name="Contact Editor">
+      </editor>
+   </extension>
+
+   <!-- WIZARD EXAMPLE: makes the wizard available in File > New > Other... > AddressBook -->
+   <extension
+         point="org.eclipse.ui.newWizards">
+      <category
+            id="com.daimler.addressbook.ui.wizards.category"
+            name="AddressBook">
+      </category>
+      <wizard
+            category="com.daimler.addressbook.ui.wizards.category"
+            class="com.daimler.addressbook.ui.wizards.NewContactWizard"
+            id="com.daimler.addressbook.ui.wizards.NewContactWizard"
+            name="Contact">
+         <description>
+            Create a new contact in the address book.
+         </description>
+      </wizard>
+   </extension>
+
+   <!-- PREFERENCE PAGE EXAMPLE: Window > Preferences > AddressBook -->
+   <extension
+         point="org.eclipse.ui.preferencePages">
+      <page
+            class="com.daimler.addressbook.ui.preferences.AddressBookPreferencePage"
+            id="com.daimler.addressbook.ui.preferences.AddressBookPreferencePage"
+            name="AddressBook">
+      </page>
+   </extension>
+
+   <!-- Default values of the preferences -->
+   <extension
+         point="org.eclipse.core.runtime.preferences">
+      <initializer
+            class="com.daimler.addressbook.ui.preferences.PreferenceInitializer">
+      </initializer>
+   </extension>
+
+   <!-- PROPERTY PAGE EXAMPLE: right-click > Properties (Alt+Enter).
+        enabledWhen decides for which selected objects a page is shown. -->
+   <extension
+         point="org.eclipse.ui.propertyPages">
+      <page
+            class="com.daimler.addressbook.ui.propertypages.ContactPropertyPage"
+            id="com.daimler.addressbook.ui.propertypages.ContactPropertyPage"
+            name="Contact Info">
+         <enabledWhen>
+            <instanceof
+                  value="com.daimler.addressbook.ui.model.Contact">
+            </instanceof>
+         </enabledWhen>
+      </page>
+      <page
+            class="com.daimler.addressbook.ui.propertypages.GroupPropertyPage"
+            id="com.daimler.addressbook.ui.propertypages.GroupPropertyPage"
+            name="Group Info">
+         <enabledWhen>
+            <instanceof
+                  value="com.daimler.addressbook.ui.model.Group">
+            </instanceof>
+         </enabledWhen>
+      </page>
+   </extension>
+
+</plugin>

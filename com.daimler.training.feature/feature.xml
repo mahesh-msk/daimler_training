@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Feature = a named group of plug-ins that is installed, updated and exported together.
+     The product (daimler_training.product) is built from this feature plus the
+     Eclipse features org.eclipse.rcp, org.eclipse.emf.common and org.eclipse.emf.ecore. -->
+<feature
+      id="com.daimler.training.feature"
+      label="Daimler RCP Training"
+      version="1.0.0.qualifier"
+      provider-name="DAIMLER">
+
+   <description>
+      AddressBook training application with its product branding.
+   </description>
+
+   <copyright>
+      (c) Daimler Training. All rights reserved.
+   </copyright>
+
+   <license url="">
+      Training material - internal use only.
+   </license>
+
+   <!-- the product plug-in: application, branding, splash -->
+   <plugin
+         id="com.daimler.training.product"
+         version="0.0.0"
+         unpack="false"/>
+
+   <!-- the AddressBook views, editors, wizards, ... -->
+   <plugin
+         id="com.daimler.addressbook.ui"
+         version="0.0.0"
+         unpack="false"/>
+
+   <!-- Properties view (not part of the org.eclipse.rcp feature) -->
+   <plugin
+         id="org.eclipse.ui.views"
+         version="0.0.0"
+         unpack="false"/>
+
+</feature>

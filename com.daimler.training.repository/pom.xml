@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.daimler.training</groupId>
+    <artifactId>com.daimler.training.parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <relativePath>../com.daimler.training.parent</relativePath>
+  </parent>
+
+  <artifactId>com.daimler.training.repository</artifactId>
+  <!-- eclipse-repository: builds a p2 repository from category.xml and *.product,
+       and (with the director plugin below) the runnable product -->
+  <packaging>eclipse-repository</packaging>
+  <name>Daimler Training product and p2 repository</name>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-p2-director-plugin</artifactId>
+        <executions>
+          <!-- install the product into target/products/<id>/win32/win32/x86_64 -->
+          <execution>
+            <id>materialize-products</id>
+            <goals>
+              <goal>materialize-products</goal>
+            </goals>
+          </execution>
+          <!-- zip it: target/products/DaimlerTraining-win32.win32.x86_64.zip -->
+          <execution>
+            <id>archive-products</id>
+            <goals>
+              <goal>archive-products</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <products>
+            <product>
+              <!-- = uid attribute of daimler_training.product -->
+              <id>com.daimler.training.rcp</id>
+              <archiveFileName>DaimlerTraining</archiveFileName>
+              <rootFolder>DaimlerTraining</rootFolder>
+            </product>
+          </products>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?pde version="3.5"?>
+
+<product name="Daimler RCP Training" uid="com.daimler.training.rcp" id="com.daimler.training.product.product" application="com.daimler.training.product.application" version="1.0.0.qualifier" useFeatures="true" includeLaunchers="true">
+
+   <aboutInfo>
+      <image path="/com.daimler.training.product/images/about.png"/>
+      <text>
+         Daimler RCP Training
+
+AddressBook application built on the Eclipse Rich Client Platform 4.15.
+
+Version: 1.0.0
+(c) Daimler Training. All rights reserved.
+
+Topics: views, commands, property testers, adapter factories, wizards, editors,
+preference and property pages, jobs, and productization.
+      </text>
+   </aboutInfo>
+
+   <configIni use="default">
+   </configIni>
+
+   <launcherArgs>
+      <programArgs>-clearPersistedState
+      </programArgs>
+      <vmArgs>-Xms256m -Xmx1024m
+      </vmArgs>
+   </launcherArgs>
+
+   <windowImages i16="/com.daimler.training.product/icons/app_16.png" i32="/com.daimler.training.product/icons/app_32.png" i48="/com.daimler.training.product/icons/app_48.png" i64="/com.daimler.training.product/icons/app_64.png" i128="/com.daimler.training.product/icons/app_128.png"/>
+
+   <splash
+      location="com.daimler.training.product"
+      startupProgressRect="30,256,420,10"
+      startupMessageRect="30,232,420,18"
+      startupForegroundColor="FFFFFF" />
+   <launcher name="DaimlerTraining">
+      <win useIco="false">
+         <bmp/>
+      </win>
+   </launcher>
+
+   <vm>
+   </vm>
+
+   <plugins>
+   </plugins>
+
+   <features>
+      <feature id="com.daimler.training.feature"/>
+      <feature id="com.daimler.training.rcp.feature"/>
+      <feature id="org.eclipse.emf.common"/>
+      <feature id="org.eclipse.emf.ecore"/>
+   </features>
+
+   <configurations>
+      <plugin id="org.apache.felix.scr" autoStart="true" startLevel="2" />
+      <plugin id="org.eclipse.core.runtime" autoStart="true" startLevel="0" />
+      <plugin id="org.eclipse.equinox.common" autoStart="true" startLevel="2" />
+      <plugin id="org.eclipse.equinox.event" autoStart="true" startLevel="2" />
+      <plugin id="org.eclipse.equinox.simpleconfigurator" autoStart="true" startLevel="1" />
+   </configurations>
+
+</product>

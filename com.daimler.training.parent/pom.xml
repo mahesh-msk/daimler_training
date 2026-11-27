@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Parent POM of the Daimler RCP Training build (Maven + Eclipse Tycho).
+
+  Build everything (compile, test, product) - in this folder:
+      mvnw.cmd clean verify
+  Without the SWTBot UI tests:
+      mvnw.cmd clean verify -DskipTests
+
+  Results:
+      ../com.daimler.training.repository/target/products/DaimlerTraining-win32.win32.x86_64.zip
+      ../com.daimler.training.repository/target/repository/   (p2 update site)
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.daimler.training</groupId>
+  <artifactId>com.daimler.training.parent</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Daimler RCP Training - Parent</name>
+
+  <properties>
+    <!-- Tycho 2.7.x is the last version that runs on Java 11 (Tycho 3+ needs Java 17) -->
+    <tycho.version>2.7.5</tycho.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- the target platform: which Eclipse / SWTBot version we build and test against -->
+    <target.file>${project.basedir}/../com.daimler.training.parent/daimler-training.target</target.file>
+  </properties>
+
+  <!-- The reactor: Tycho sorts the modules by their OSGi dependencies, not by this order -->
+  <modules>
+    <module>../com.daimler.addressbook.ui</module>
+    <module>../com.daimler.training.product</module>
+    <module>../com.daimler.addressbook.ui.tests</module>
+    <module>../com.daimler.training.feature</module>
+    <module>../com.daimler.training.rcp.feature</module>
+    <module>../com.daimler.training.repository</module>
+  </modules>
+
+  <build>
+    <plugins>
+      <!-- 1. Tycho core: makes Maven understand MANIFEST.MF, feature.xml, .product -->
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-maven-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <extensions>true</extensions>
+      </plugin>
+
+      <!-- 2. Target platform and operating systems to build for -->
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>target-platform-configuration</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <target>
+            <file>${target.file}</file>
+          </target>
+          <environments>
+            <environment>
+              <os>win32</os>
+              <ws>win32</ws>
+              <arch>x86_64</arch>
+            </environment>
+          </environments>
+        </configuration>
+      </plugin>
+
+      <!-- 3. Qualifier: 1.0.0.qualifier becomes 1.0.0.v20261127-1530 -->
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-packaging-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <format>'v'yyyyMMdd-HHmm</format>
+        </configuration>
+      </plugin>
+    </plugins>
+
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.eclipse.tycho</groupId>
+          <artifactId>tycho-surefire-plugin</artifactId>
+          <version>${tycho.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.eclipse.tycho</groupId>
+          <artifactId>tycho-p2-director-plugin</artifactId>
+          <version>${tycho.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.eclipse.tycho</groupId>
+          <artifactId>tycho-p2-repository-plugin</artifactId>
+          <version>${tycho.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

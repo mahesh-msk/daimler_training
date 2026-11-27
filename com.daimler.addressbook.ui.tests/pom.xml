@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.daimler.training</groupId>
+    <artifactId>com.daimler.training.parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <relativePath>../com.daimler.training.parent</relativePath>
+  </parent>
+
+  <artifactId>com.daimler.addressbook.ui.tests</artifactId>
+  <!-- eclipse-test-plugin: compiled like a plug-in, then run in the integration-test phase -->
+  <packaging>eclipse-test-plugin</packaging>
+  <name>AddressBook UI Tests (SWTBot)</name>
+
+  <build>
+    <plugins>
+      <!-- The test runtime contains only what the test fragment needs (host, SWTBot, JUnit).
+           The product plug-in and the RCP runtime are added here - like the
+           "Plug-ins" tab of the SWTBot launch configuration. -->
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>target-platform-configuration</artifactId>
+        <configuration>
+          <dependency-resolution>
+            <extraRequirements>
+              <requirement>
+                <type>eclipse-feature</type>
+                <id>com.daimler.training.feature</id>
+                <versionRange>0.0.0</versionRange>
+              </requirement>
+              <requirement>
+                <type>eclipse-feature</type>
+                <id>com.daimler.training.rcp.feature</id>
+                <versionRange>0.0.0</versionRange>
+              </requirement>
+            </extraRequirements>
+          </dependency-resolution>
+        </configuration>
+      </plugin>
+
+      <!-- Runs the SWTBot tests: starts the product with a UI, tests in a non-UI thread -->
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-surefire-plugin</artifactId>
+        <configuration>
+          <useUIHarness>true</useUIHarness>
+          <useUIThread>false</useUIThread>
+          <product>com.daimler.training.product.product</product>
+          <application>com.daimler.training.product.application</application>
+          <!-- only the suite - otherwise every topic class would also run on its own (twice) -->
+          <includes>
+            <include>**/AllTests.java</include>
+          </includes>
+          <argLine>-Dorg.eclipse.swtbot.search.timeout=10000 -Dorg.eclipse.swtbot.screenshots.dir=${project.build.directory}/screenshots</argLine>
+          <showEclipseLog>true</showEclipseLog>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

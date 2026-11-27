@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Content of the p2 update site target/repository: our feature in a category.
+     Other Eclipse installations can install the AddressBook from this site
+     (Help > Install New Software > Add... > Local... > target/repository). -->
+<site>
+   <feature id="com.daimler.training.feature">
+      <category name="daimler"/>
+   </feature>
+   <category-def name="daimler" label="Daimler RCP Training"/>
+</site>

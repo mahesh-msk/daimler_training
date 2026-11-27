@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!-- 1. APPLICATION: the entry point (IApplication).
+        Full id = plug-in id + "." + extension id = com.daimler.training.product.application -->
+   <extension
+         id="application"
+         point="org.eclipse.core.runtime.applications">
+      <application>
+         <run
+               class="com.daimler.training.product.Application">
+         </run>
+      </application>
+   </extension>
+
+   <!-- 2. PRODUCT: application + branding (name, window icons, About dialog,
+        splash progress, product preferences).
+        Full id = com.daimler.training.product.product -->
+   <extension
+         id="product"
+         point="org.eclipse.core.runtime.products">
+      <product
+            application="com.daimler.training.product.application"
+            name="Daimler RCP Training">
+         <property
+               name="appName"
+               value="Daimler RCP Training">
+         </property>
+         <!-- Title bar / task bar / Alt+Tab icons, comma-separated, small to large -->
+         <property
+               name="windowImages"
+               value="icons/app_16.png,icons/app_32.png,icons/app_48.png,icons/app_64.png,icons/app_128.png">
+         </property>
+         <!-- Help > About: banner image on the left (max. 250x330 with text) and the text -->
+         <property
+               name="aboutImage"
+               value="images/about.png">
+         </property>
+         <property
+               name="aboutText"
+               value="Daimler RCP Training&#x0A;&#x0A;AddressBook application built on the Eclipse Rich Client Platform 4.15.&#x0A;&#x0A;Version: 1.0.0&#x0A;(c) Daimler Training. All rights reserved.&#x0A;&#x0A;Topics: views, commands, property testers, adapter factories, wizards, editors,&#x0A;preference and property pages, jobs, and productization.">
+         </property>
+         <!-- Splash screen: where the progress bar and the message are drawn (x,y,width,height)
+              on top of splash.bmp, and their color (RRGGBB) -->
+         <property
+               name="startupProgressRect"
+               value="30,256,420,10">
+         </property>
+         <property
+               name="startupMessageRect"
+               value="30,232,420,18">
+         </property>
+         <property
+               name="startupForegroundColor"
+               value="FFFFFF">
+         </property>
+         <property
+               name="preferenceCustomization"
+               value="plugin_customization.ini">
+         </property>
+         <!-- Product-wide default preferences -->
+      </product>
+   </extension>
+
+   <!-- 3. SPLASH HANDLER: our own code on the splash screen, bound to our product only -->
+   <extension
+         point="org.eclipse.ui.splashHandlers">
+      <splashHandler
+            class="com.daimler.training.product.splash.DaimlerSplashHandler"
+            id="com.daimler.training.product.splashHandler">
+      </splashHandler>
+      <splashHandlerProductBinding
+            productId="com.daimler.training.product.product"
+            splashId="com.daimler.training.product.splashHandler">
+      </splashHandlerProductBinding>
+   </extension>
+
+   <!-- 4. WELCOME VIEW with the banner, added to the AddressBook perspective -->
+   <extension
+         point="org.eclipse.ui.views">
+      <view
+            class="com.daimler.training.product.views.WelcomeView"
+            icon="icons/app_16.png"
+            id="com.daimler.training.product.views.WelcomeView"
+            name="Welcome"
+            restorable="true">
+      </view>
+   </extension>
+   <extension
+         point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension
+            targetID="com.daimler.addressbook.ui.perspective.DaimlerTrainingPerspective">
+         <view
+               id="com.daimler.training.product.views.WelcomeView"
+               relationship="stack"
+               relative="com.daimler.addressbook.ui.view.LocationView"
+               visible="true">
+         </view>
+         <viewShortcut
+               id="com.daimler.training.product.views.WelcomeView">
+         </viewShortcut>
+      </perspectiveExtension>
+   </extension>
+
+</plugin>

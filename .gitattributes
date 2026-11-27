@@ -1,0 +1,12 @@
+# Shell scripts must keep LF line endings (also when checked out on Windows),
+# Windows scripts keep CRLF.
+mvnw      text eol=lf
+*.sh      text eol=lf
+*.cmd     text eol=crlf
+*.bat     text eol=crlf
+
+# Binary files - never change them
+*.png     binary
+*.bmp     binary
+*.jar     binary
+*.zip     binary

@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------
+# Eclipse workspace (personal IDE settings, indexes, history, logs)
+# ---------------------------------------------------------------
+.metadata/
+RemoteSystemsTempFiles/
+.recommenders/
+
+# ---------------------------------------------------------------
+# Build output
+# ---------------------------------------------------------------
+# IDE compiler output (output.. = bin/ in build.properties)
+bin/
+# Maven / Tycho output (mvnw.cmd clean verify)
+target/
+
+# Workspaces and screenshots of test runs (if created inside the repository)
+swtbot-workspace/
+swtbot-screenshots/
+screenshots/
+
+# ---------------------------------------------------------------
+# Misc
+# ---------------------------------------------------------------
+*.log
+*.class
+*.tmp
+*.bak
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# KEEP in Git (do not add these patterns):
+#   .project, .classpath, .settings/  - needed to import the projects into Eclipse
+#   *.launch                          - shared launch configurations
+#   mvnw, mvnw.cmd, .mvn/             - Maven wrapper

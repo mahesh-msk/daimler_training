@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?pde version="3.8"?>
+<!--
+  Target platform of the Daimler RCP Training.
+
+  Defines WHAT our plug-ins are compiled, tested and packaged against - downloaded
+  from p2 repositories, identical on every machine and on the build server.
+
+  Used by the Maven/Tycho build (see pom.xml) and can also be used in the IDE:
+  open this file > "Set as Active Target Platform".
+-->
+<target name="Daimler Training - Eclipse 2020-03 (4.15)" sequenceNumber="1">
+  <locations>
+    <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="false" type="InstallableUnit">
+      <!-- Eclipse RCP runtime 4.15 -->
+      <unit id="org.eclipse.rcp.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.e4.rcp.feature.group" version="0.0.0"/>
+      <!-- native launchers (DaimlerTraining.exe) for the product build -->
+      <unit id="org.eclipse.equinox.executable.feature.group" version="0.0.0"/>
+      <!-- used by our plug-ins -->
+      <unit id="org.eclipse.ui.views" version="0.0.0"/>
+      <unit id="org.eclipse.emf.common.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.emf.ecore.feature.group" version="0.0.0"/>
+      <!-- tests: JUnit 4 + SWTBot 2.8 -->
+      <unit id="org.junit" version="0.0.0"/>
+      <unit id="org.eclipse.swtbot.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.swtbot.eclipse.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.swtbot.eclipse.test.junit.feature.group" version="0.0.0"/>
+      <!-- Tycho (useUIHarness=true) always adds the IDE application bundle to the TEST runtime.
+           Only the tests use it - the product contains only what its features list. -->
+      <unit id="org.eclipse.ui.ide.application" version="0.0.0"/>
+      <repository location="https://download.eclipse.org/eclipse/updates/4.15/"/>
+      <repository location="https://download.eclipse.org/releases/2020-03/"/>
+      <repository location="https://download.eclipse.org/technology/swtbot/releases/2.8.0/"/>
+    </location>
+  </locations>
+</target>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Must be first in <head>: forces IE11 standards mode in the embedded SWT browser -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<style>
+/*LEAFLET_CSS*/
+html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; }
+#info {
+	position: absolute; z-index: 1000; left: 50px; top: 10px; right: 10px;
+	background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px;
+	font: 13px "Segoe UI", sans-serif; color: #333; display: none;
+}
+</style>
+<script>
+/*LEAFLET_JS*/
+</script>
+</head>
+<body>
+<div id="map"></div>
+<div id="info"></div>
+<script>
+// NOTE: ES5 only (no let/const/arrow functions/fetch/Promise) so it runs in IE11.
+var map = L.map('map').setView([20.6, 78.9], 4);   // initial view: India
+var overlay = L.layerGroup().addTo(map);
+var requestId = 0;                                 // ignores answers of outdated requests
+
+// --- Base map: OpenStreetMap, falls back to CARTO if OSM tiles are blocked ---
+var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+	maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+});
+var carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
+	maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+});
+var tileErrors = 0;
+osm.on('tileerror', function () {
+	tileErrors++;
+	if (tileErrors === 3 && map.hasLayer(osm)) {
+		map.removeLayer(osm);
+		carto.addTo(map);
+	}
+});
+osm.addTo(map);
+
+function info(text) {
+	var el = document.getElementById('info');
+	el.innerHTML = text || '';
+	el.style.display = text ? 'block' : 'none';
+}
+
+function getJson(url, onSuccess, onError) {
+	var xhr = new XMLHttpRequest();
+	xhr.open('GET', url, true);
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState !== 4) return;
+		if (xhr.status === 200) {
+			try { onSuccess(JSON.parse(xhr.responseText)); return; } catch (e) { /* fall through */ }
+		}
+		onError();
+	};
+	try { xhr.send(); } catch (e) { onError(); }
+}
+
+// Fill in lat/lon for places Java didn't know (OpenStreetMap Nominatim geocoder)
+function geocodeAll(places, index, id, done) {
+	if (id !== requestId) return;
+	if (index >= places.length) { done(); return; }
+	var p = places[index];
+	if (p.lat !== null && p.lon !== null) { geocodeAll(places, index + 1, id, done); return; }
+	getJson('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(p.name),
+		function (result) {
+			if (result.length > 0) { p.lat = parseFloat(result[0].lat); p.lon = parseFloat(result[0].lon); }
+			geocodeAll(places, index + 1, id, done);
+		},
+		function () { geocodeAll(places, index + 1, id, done); });
+}
+
+// Called from Java: showPlaces([{name:'Chennai', lat:13.08, lon:80.27}, {name:'X', lat:null, lon:null}])
+function showPlaces(places) {
+	var id = ++requestId;
+	overlay.clearLayers();
+	if (!places || places.length === 0) {
+		info('Select one or more contacts in the Contacts view.');
+		return;
+	}
+	info('Loading...');
+	geocodeAll(places, 0, id, function () { drawPlaces(places, id); });
+}
+
+function drawPlaces(places, id) {
+	var points = [], missing = [], i;
+	for (i = 0; i < places.length; i++) {
+		var p = places[i];
+		if (p.lat === null || p.lon === null) { missing.push(p.name); continue; }
+		var ll = L.latLng(p.lat, p.lon);
+		points.push(ll);
+		// circleMarker is drawn as vector -> no marker image files needed
+		L.circleMarker(ll, { radius: 8, color: '#c0392b', fillColor: '#e74c3c', fillOpacity: 0.9, weight: 2 })
+			.bindTooltip(p.name, { permanent: true, direction: 'top', offset: [0, -8] })
+			.addTo(overlay);
+	}
+	var note = missing.length ? ' &nbsp;(not found: ' + missing.join(', ') + ')' : '';
+
+	if (points.length === 0) { info('Location not found' + note); return; }
+	if (points.length === 1) {
+		map.setView(points[0], 11);
+		info(places.length === 1 ? places[0].name : 'Location' + note);
+		return;
+	}
+
+	map.fitBounds(L.latLngBounds(points), { padding: [40, 40] });
+	// Road route via the public OSRM demo server; straight dashed line as fallback
+	var coords = [];
+	for (i = 0; i < points.length; i++) coords.push(points[i].lng + ',' + points[i].lat);
+	getJson('https://router.project-osrm.org/route/v1/driving/' + coords.join(';') + '?overview=full&geometries=geojson',
+		function (result) {
+			if (id !== requestId) return;
+			if (!result.routes || result.routes.length === 0) { drawStraight(points, note); return; }
+			var route = result.routes[0];
+			var line = [];
+			for (var j = 0; j < route.geometry.coordinates.length; j++) {
+				var c = route.geometry.coordinates[j];
+				line.push([c[1], c[0]]);
+			}
+			var polyline = L.polyline(line, { color: '#2c7be5', weight: 5, opacity: 0.8 }).addTo(overlay);
+			map.fitBounds(polyline.getBounds(), { padding: [40, 40] });
+			info('Route: ' + (route.distance / 1000).toFixed(0) + ' km, approx. '
+				+ formatDuration(route.duration) + note);
+		},
+		function () { if (id === requestId) drawStraight(points, note); });
+}
+
+function drawStraight(points, note) {
+	L.polyline(points, { color: '#2c7be5', weight: 3, dashArray: '8,8' }).addTo(overlay);
+	var km = 0;
+	for (var i = 1; i < points.length; i++) km += map.distance(points[i - 1], points[i]) / 1000;
+	info('Straight-line distance: ' + km.toFixed(0) + ' km (road route not available)' + note);
+}
+
+function formatDuration(seconds) {
+	var h = Math.floor(seconds / 3600), m = Math.round((seconds % 3600) / 60);
+	return h > 0 ? h + ' h ' + m + ' min' : m + ' min';
+}
+</script>
+</body>
+</html>
