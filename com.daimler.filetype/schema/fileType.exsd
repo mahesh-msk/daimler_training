@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Schema file written by PDE -->
+<schema targetNamespace="com.daimler.filetype" xmlns="http://www.w3.org/2001/XMLSchema">
+<annotation>
+      <appInfo>
+         <meta.schema plugin="com.daimler.filetype" id="fileType" name="FileType"/>
+      </appInfo>
+      <documentation>
+         Lets plug-ins register file types (for example pdf, doc, txt). Each file type
+         has an id, a display name, the file extension it handles and a Java class
+         implementing &lt;code&gt;com.daimler.filetype.IFileType&lt;/code&gt; that opens such files.
+         One extension may contain one or more &lt;code&gt;fileType&lt;/code&gt; elements.
+      </documentation>
+   </annotation>
+
+   <element name="extension">
+      <annotation>
+         <appInfo>
+            <meta.element />
+         </appInfo>
+      </annotation>
+      <complexType>
+         <sequence minOccurs="1" maxOccurs="unbounded">
+            <element ref="fileType"/>
+         </sequence>
+         <attribute name="point" type="string" use="required">
+            <annotation>
+               <documentation>
+                  Always com.daimler.filetype.fileType
+               </documentation>
+            </annotation>
+         </attribute>
+         <attribute name="id" type="string">
+            <annotation>
+               <documentation>
+                  Optional id of the extension.
+               </documentation>
+            </annotation>
+         </attribute>
+         <attribute name="name" type="string">
+            <annotation>
+               <documentation>
+                  Optional name of the extension.
+               </documentation>
+               <appInfo>
+                  <meta.attribute translatable="true"/>
+               </appInfo>
+            </annotation>
+         </attribute>
+      </complexType>
+   </element>
+
+   <element name="fileType">
+      <annotation>
+         <documentation>
+            One file type, e.g. PDF documents.
+         </documentation>
+      </annotation>
+      <complexType>
+         <attribute name="id" type="string" use="required">
+            <annotation>
+               <documentation>
+                  Unique id of the file type, e.g. com.mycompany.filetype.pdf
+               </documentation>
+            </annotation>
+         </attribute>
+         <attribute name="name" type="string" use="required">
+            <annotation>
+               <documentation>
+                  Display name shown to the user, e.g. "PDF Document".
+               </documentation>
+               <appInfo>
+                  <meta.attribute translatable="true"/>
+               </appInfo>
+            </annotation>
+         </attribute>
+         <attribute name="type" type="string" use="required">
+            <annotation>
+               <documentation>
+                  File extension handled by this file type, without the dot, e.g. "pdf", "doc", "txt".
+                  Not case sensitive. If two contributions use the same type, the first one wins.
+               </documentation>
+            </annotation>
+         </attribute>
+         <attribute name="class" type="string" use="required">
+            <annotation>
+               <documentation>
+                  Class that opens files of this type. Must implement com.daimler.filetype.IFileType
+                  and have a public no-argument constructor. It is only loaded when it is first needed.
+               </documentation>
+               <appInfo>
+                  <meta.attribute kind="java" basedOn=":com.daimler.filetype.IFileType"/>
+               </appInfo>
+            </annotation>
+         </attribute>
+      </complexType>
+   </element>
+
+   <annotation>
+      <appInfo>
+         <meta.section type="since"/>
+      </appInfo>
+      <documentation>
+         1.0.0
+      </documentation>
+   </annotation>
+
+   <annotation>
+      <appInfo>
+         <meta.section type="examples"/>
+      </appInfo>
+      <documentation>
+         &lt;pre&gt;
+&lt;extension point=&quot;com.daimler.filetype.fileType&quot;&gt;
+   &lt;fileType
+         id=&quot;com.mycompany.filetype.pdf&quot;
+         name=&quot;PDF Document&quot;
+         type=&quot;pdf&quot;
+         class=&quot;com.mycompany.filetypes.PdfFileType&quot;/&gt;
+   &lt;fileType
+         id=&quot;com.mycompany.filetype.txt&quot;
+         name=&quot;Text File&quot;
+         type=&quot;txt&quot;
+         class=&quot;com.mycompany.filetypes.TextFileType&quot;/&gt;
+&lt;/extension&gt;
+&lt;/pre&gt;
+      </documentation>
+   </annotation>
+
+   <annotation>
+      <appInfo>
+         <meta.section type="apiinfo"/>
+      </appInfo>
+      <documentation>
+         The class must implement com.daimler.filetype.IFileType. Read all contributions with
+         FileTypeRegistry.getInstance().getFileTypes() or find one with findForFile(file).
+      </documentation>
+   </annotation>
+
+</schema>

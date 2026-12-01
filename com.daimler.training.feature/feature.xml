@@ -26,6 +26,12 @@
          version="0.0.0"
          unpack="false"/>
 
+   <!-- the FileType extension point -->
+   <plugin
+         id="com.daimler.filetype"
+         version="0.0.0"
+         unpack="false"/>
+
    <!-- the AddressBook views, editors, wizards, ... -->
    <plugin
          id="com.daimler.addressbook.ui"

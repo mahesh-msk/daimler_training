@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!-- EXTENSION POINT DEFINITION
+        Full id = <Bundle-SymbolicName>.<id> = com.daimler.filetype.fileType
+        Other plug-ins contribute with <extension point="com.daimler.filetype.fileType">.
+        The allowed elements/attributes are described in schema/fileType.exsd
+        (open it with the PDE "Extension Point Schema Editor"). -->
+   <extension-point
+         id="fileType"
+         name="FileType"
+         schema="schema/fileType.exsd">
+   </extension-point>
+
+</plugin>

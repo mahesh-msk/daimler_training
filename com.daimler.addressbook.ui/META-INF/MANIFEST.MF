@@ -8,7 +8,8 @@ Bundle-Vendor: DAIMLER
 Require-Bundle: org.eclipse.ui,
  org.eclipse.core.runtime,
  org.eclipse.core.expressions,
- org.eclipse.ui.views
+ org.eclipse.ui.views,
+ com.daimler.filetype
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Automatic-Module-Name: com.daimler.addressbook.ui
 Bundle-ActivationPolicy: lazy
