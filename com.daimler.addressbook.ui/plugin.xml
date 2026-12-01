@@ -93,6 +93,12 @@
                      value="com.daimler.addressbook.ui.preferences.AddressBookPreferencePage">
                </parameter>
             </command>
+            <!-- EXTENSION POINT CONSUMER EXAMPLE: uses com.daimler.filetype.fileType -->
+            <command
+                  commandId="com.daimler.addressbook.ui.commands.OpenFile"
+                  label="Open File..."
+                  style="push">
+            </command>
             <separator
                   name="jobs"
                   visible="true">
@@ -486,6 +492,11 @@
             id="com.daimler.addressbook.ui.commands.OpenContactEditor"
             name="Open Contact Editor">
       </command>
+      <command
+            defaultHandler="com.daimler.addressbook.ui.handlers.OpenFileHandler"
+            id="com.daimler.addressbook.ui.commands.OpenFile"
+            name="Open File">
+      </command>
    </extension>
 
    <!-- EDITOR EXAMPLE: registers the Contact Editor. It is opened in code with
@@ -560,6 +571,31 @@
             </instanceof>
          </enabledWhen>
       </page>
+   </extension>
+
+   <!-- OWN EXTENSION POINT EXAMPLE: contributions to com.daimler.filetype.fileType
+        (defined in the plug-in com.daimler.filetype, schema/fileType.exsd).
+        Read by FileTypeRegistry, used by Daimler > Open File... (OpenFileHandler). -->
+   <extension
+         point="com.daimler.filetype.fileType">
+      <fileType
+            class="com.daimler.addressbook.ui.filetypes.TextFileType"
+            id="com.daimler.addressbook.ui.filetype.txt"
+            name="Text File"
+            type="txt">
+      </fileType>
+      <fileType
+            class="com.daimler.addressbook.ui.filetypes.SystemProgramFileType"
+            id="com.daimler.addressbook.ui.filetype.pdf"
+            name="PDF Document"
+            type="pdf">
+      </fileType>
+      <fileType
+            class="com.daimler.addressbook.ui.filetypes.SystemProgramFileType"
+            id="com.daimler.addressbook.ui.filetype.doc"
+            name="Word Document"
+            type="doc">
+      </fileType>
    </extension>
 
 </plugin>
